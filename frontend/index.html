@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智析 — AI 智能学习助手</title>
+    <meta name="description" content="基于 AI 的智能学习内容管理平台，让知识触手可及">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --font: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            --blue-1: #e8f4fd;
+            --blue-2: #b8dff5;
+            --blue-3: #7ec8ed;
+            --blue-4: #4da8db;
+            --blue-5: #2b7cb8;
+            --blue-6: #1a5f94;
+            --dark: #1a1a2e;
+            --dark-2: #16213e;
+            --gray-6: #6b7280;
+            --gray-4: #9ca3af;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--dark);
+            background: #f8fbff;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--blue-2);
+        }
+
+        /* ─── 导航栏 ─── */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 18px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(248, 251, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: all 0.3s;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            font-size: 1.6rem;
+        }
+
+        .nav-logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-6);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dark);
+        }
+
+        .nav-cta {
+            padding: 10px 24px;
+            border-radius: 10px;
+            background: var(--dark);
+            color: var(--white) !important;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.25s;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--dark-2);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ─── Hero ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            background: linear-gradient(180deg, #f0f7ff 0%, #daeeff 40%, #c4e4fb 70%, #a8d8f5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: -80px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(126, 200, 237, 0.3), transparent 70%);
+            animation: drift 12s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            right: -60px;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(77, 168, 219, 0.2), transparent 70%);
+            animation: drift 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes drift {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(30px, -20px);
+            }
+        }
+
+        /* 装饰云朵 */
+        .cloud {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            filter: blur(1px);
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 60px;
+            top: 18%;
+            left: 8%;
+            animation: float-cloud 18s ease-in-out infinite;
+        }
+
+        .cloud-2 {
+            width: 140px;
+            height: 45px;
+            top: 25%;
+            right: 12%;
+            animation: float-cloud 22s ease-in-out infinite 3s;
+        }
+
+        .cloud-3 {
+            width: 100px;
+            height: 35px;
+            top: 40%;
+            left: 20%;
+            animation: float-cloud 20s ease-in-out infinite 6s;
+        }
+
+        @keyframes float-cloud {
+
+            0%,
+            100% {
+                transform: translateX(0);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateX(40px);
+                opacity: 0.9;
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            font-size: 0.82rem;
+            color: var(--blue-5);
+            font-weight: 600;
+            margin-bottom: 28px;
+            border: 1px solid rgba(43, 124, 184, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5.5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            max-width: 720px;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, var(--dark) 30%, var(--blue-5) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray-6);
+            max-width: 540px;
+            line-height: 1.7;
+            margin: 24px auto 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-hero {
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-hero-primary {
+            background: var(--dark);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-hero-secondary {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--dark);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ─── 产品截图展示 ─── */
+        .hero-preview {
+            margin-top: 60px;
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 20px rgba(0, 0, 0, 0.06);
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 12px;
+        }
+
+        .preview-bar {
+            display: flex;
+            gap: 6px;
+            padding: 8px 4px 12px;
+        }
+
+        .preview-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .preview-dot:nth-child(1) {
+            background: #ff6058;
+        }
+
+        .preview-dot:nth-child(2) {
+            background: #ffbd2e;
+        }
+
+        .preview-dot:nth-child(3) {
+            background: #27ca40;
+        }
+
+        .preview-mockup {
+            width: 100%;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #e3f0fa 0%, #d0e8f7 50%, #bfdff3 100%);
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .mockup-content {
+            display: flex;
+            gap: 16px;
+            padding: 24px;
+            width: 100%;
+            align-items: flex-start;
+        }
+
+        .mockup-sidebar {
+            width: 120px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mockup-nav-btn {
+            padding: 10px 0;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--dark);
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .mockup-nav-btn.active {
+            background: var(--dark);
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        .mockup-main {
+            flex: 1;
+            display: flex;
+            gap: 16px;
+        }
+
+        .mockup-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 14px;
+            padding: 20px;
+            min-height: 280px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+        }
+
+        .mockup-card h4 {
+            font-size: 0.8rem;
+            color: var(--gray-6);
+            margin-bottom: 12px;
+        }
+
+        .mockup-line {
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .mockup-line:nth-child(2) {
+            width: 80%;
+        }
+
+        .mockup-line:nth-child(3) {
+            width: 60%;
+        }
+
+        .mockup-line:nth-child(4) {
+            width: 90%;
+        }
+
+        .mockup-line:nth-child(5) {
+            width: 45%;
+        }
+
+        /* ─── 特性介绍 ─── */
+        .features {
+            padding: 100px 48px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .features-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .features-header p {
+            color: var(--gray-6);
+            font-size: 1.05rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            padding: 32px 28px;
+            border-radius: 18px;
+            background: var(--white);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.35s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--blue-2);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon.blue {
+            background: #e8f4fd;
+        }
+
+        .feature-icon.green {
+            background: #e6fcf5;
+        }
+
+        .feature-icon.amber {
+            background: #fff9db;
+        }
+
+        .feature-icon.purple {
+            background: #f3f0ff;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--gray-6);
+            line-height: 1.65;
+        }
+
+        /* ─── 工作流程 ─── */
+        .workflow {
+            padding: 80px 48px 100px;
+            background: linear-gradient(180deg, var(--white), #f0f7ff);
+        }
+
+        .workflow-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .workflow-inner h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .workflow-inner>p {
+            color: var(--gray-6);
+            font-size: 1.05rem;
+            margin-bottom: 56px;
+        }
+
+        .workflow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+        }
+
+        .workflow-steps::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 30px;
+            bottom: 30px;
+            width: 2px;
+            background: var(--blue-2);
+        }
+
+        .wf-step {
+            display: flex;
+            gap: 24px;
+            text-align: left;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .wf-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--white);
+            background: var(--dark);
+            z-index: 2;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .wf-content h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            padding-top: 4px;
+        }
+
+        .wf-content p {
+            color: var(--gray-6);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ─── CTA ─── */
+        .cta-section {
+            padding: 100px 48px;
+            text-align: center;
+            background: linear-gradient(180deg, #f0f7ff, #daeeff);
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: var(--gray-6);
+            font-size: 1rem;
+            margin-bottom: 32px;
+        }
+
+        /* ─── Footer ─── */
+        .footer {
+            padding: 40px 48px;
+            text-align: center;
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 14px 20px;
+            }
+
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .features,
+            .workflow,
+            .cta-section {
+                padding: 60px 20px;
+            }
+
+            .mockup-sidebar {
+                display: none;
+            }
+
+            .workflow-steps::before {
+                left: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航 -->
+    <nav class="nav">
+        <a href="/" class="nav-logo">
+            <span class="nav-logo-icon">🧠</span>
+            <span class="nav-logo-text">智析</span>
+        </a>
+        <div class="nav-links">
+            <a href="#features">功能</a>
+            <a href="#workflow">工作流</a>
+            <a href="/docs" target="_blank">API 文档</a>
+            <a href="/app" class="nav-cta">进入应用 →</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+
+        <div class="hero-badge">✨ 基于 LangGraph + RAG 构建</div>
+        <h1>让 AI 成为你的<br>学习搭档</h1>
+        <p>上传文档、粘贴链接、输入文本 — 智析自动提取结构化笔记，建立你的个人知识库，随时对话检索。</p>
+        <div class="hero-actions">
+            <a href="/app" class="btn-hero btn-hero-primary">开始使用</a>
+            <a href="#features" class="btn-hero btn-hero-secondary">了解更多</a>
+        </div>
+
+        <div class="hero-preview">
+            <div class="preview-bar">
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+            </div>
+            <div class="preview-mockup">
+                <div class="mockup-content">
+                    <div class="mockup-sidebar">
+                        <div class="mockup-nav-btn active">📥 文档管理</div>
+                        <div class="mockup-nav-btn">💬 智能对话</div>
+                    </div>
+                    <div class="mockup-main">
+                        <div class="mockup-card">
+                            <h4>文档概述</h4>
+                            <div class="mockup-line" style="width:70%;background:rgba(43,124,184,0.15)"></div>
+                            <div class="mockup-line"></div>
+                            <div class="mockup-line"></div>
+                            <div class="mockup-line"></div>
+                            <div class="mockup-line"></div>
+                        </div>
+                        <div class="mockup-card">
+                            <h4>笔记内容</h4>
+                            <div class="mockup-line"></div>
+                            <div class="mockup-line"></div>
+                            <div class="mockup-line" style="width:75%"></div>
+                            <div class="mockup-line"></div>
+                            <div class="mockup-line" style="width:55%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特性 -->
+    <section class="features" id="features">
+        <div class="features-header">
+            <h2>为学习而生的智能工具</h2>
+            <p>三大核心能力，覆盖知识管理全流程</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon blue">📥</div>
+                <h3>智能内容收录</h3>
+                <p>支持文本粘贴、URL 链接抓取、PDF 文件上传。AI 自动将内容整理为结构化笔记，识别学科标签，存入向量知识库。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">💬</div>
+                <h3>知识对话问答</h3>
+                <p>与 AI 自然对话，系统自动判断意图：学科问题自动检索知识库（RAG），日常聊天直接回答。支持流式实时输出。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon purple">📒</div>
+                <h3>笔记全览管理</h3>
+                <p>所有收录内容自动生成结构化 Markdown 笔记，带学科标签和摘要。支持实时预览渲染效果，知识一目了然。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作流程 -->
+    <section class="workflow" id="workflow">
+        <div class="workflow-inner">
+            <h2>三步开启智能学习</h2>
+            <p>从输入到检索，一切自动化</p>
+            <div class="workflow-steps">
+                <div class="wf-step">
+                    <div class="wf-num">1</div>
+                    <div class="wf-content">
+                        <h3>输入学习材料</h3>
+                        <p>粘贴一段文字、一个网页链接，或直接上传 PDF 文件。无需手动整理格式。</p>
+                    </div>
+                </div>
+                <div class="wf-step">
+                    <div class="wf-num">2</div>
+                    <div class="wf-content">
+                        <h3>AI 自动处理</h3>
+                        <p>系统自动抓取内容、生成结构化笔记、识别学科标签，并将内容向量化存入知识库。</p>
+                    </div>
+                </div>
+                <div class="wf-step">
+                    <div class="wf-num">3</div>
+                    <div class="wf-content">
+                        <h3>随时对话检索</h3>
+                        <p>通过自然语言向 AI 提问，系统自动从你的知识库中检索相关内容，给出精准回答。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>准备好提升学习效率了吗？</h2>
+        <p>立即开始使用智析，让 AI 帮你管理知识</p>
+        <a href="/app" class="btn-hero btn-hero-primary">立即开始 →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>智析 AI 多维分析系统 · Built with LangGraph + FastAPI + PGVector</p>
+    </footer>
+</body>
+
+</html>

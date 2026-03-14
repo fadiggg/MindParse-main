@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智析 — 工作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- ───── 侧边导航 ───── -->
+    <nav class="sidebar" id="sidebar">
+        <a href="/" class="sidebar-logo">
+            <span class="logo-icon">🧠</span>
+            <span class="logo-text">智析</span>
+        </a>
+
+        <div class="nav-group">
+            <button class="nav-btn active" data-panel="store">
+                <span class="nav-btn-icon">📥</span>
+                <span class="nav-btn-label">文档管理</span>
+            </button>
+            <button class="nav-btn" data-panel="chat">
+                <span class="nav-btn-icon">💬</span>
+                <span class="nav-btn-label">智能问答</span>
+            </button>
+        </div>
+
+        <div class="nav-footer">
+            <button class="nav-btn nav-btn-ghost" id="openGuide">
+                <span class="nav-btn-icon">📖</span>
+                <span class="nav-btn-label">使用指南</span>
+            </button>
+            <div class="server-status" id="serverStatus">
+                <span class="status-indicator"></span>
+                <span class="status-label">检测中</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ───── 主内容区 ───── -->
+    <main class="workspace">
+        <!-- 装饰元素 -->
+        <div class="deco deco-1"></div>
+        <div class="deco deco-2"></div>
+        <div class="deco deco-3"></div>
+
+        <!-- ── 文档管理面板 ── -->
+        <section class="panel active" id="panel-store">
+            <div class="panel-grid">
+                <!-- 左: 上传区 -->
+                <div class="glass-card upload-card">
+                    <h3 class="card-title">上传内容</h3>
+
+                    <!-- 文件上传区 -->
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon-wrap">📄</div>
+                        <p class="upload-main-text">点击或拖拽文件上传</p>
+                        <p class="upload-sub-text">支持 PDF 格式，最大 50MB</p>
+                        <input type="file" id="pdfFile" accept=".pdf" hidden>
+                    </div>
+                    <div class="selected-file hidden" id="selectedFile">
+                        <span class="file-badge">📎</span>
+                        <span class="file-name" id="fileName"></span>
+                        <button class="file-remove" id="removeFile">✕</button>
+                    </div>
+                    <button class="btn-action" id="uploadBtn" onclick="uploadPdf()" disabled>点击上传</button>
+
+                    <div class="divider"></div>
+
+                    <!-- 文本/URL 输入 -->
+                    <h4 class="sub-title">文本 / URL 输入</h4>
+                    <textarea id="storeInput" class="text-input" placeholder="粘贴文本内容或 URL 链接..." rows="5"></textarea>
+                    <button class="btn-action" onclick="storeContent()">提交存储</button>
+                </div>
+
+                <!-- 中: 文档概述列表 -->
+                <div class="glass-card docs-list-card">
+                    <div class="card-header">
+                        <h3 class="card-title">文档概述</h3>
+                        <button class="btn-icon-sm" onclick="loadNotes()" title="刷新">🔄</button>
+                    </div>
+                    <div class="docs-list" id="docsListMini"></div>
+                </div>
+
+                <!-- 右: 内容预览 -->
+                <div class="glass-card preview-card">
+                    <div class="card-header">
+                        <h3 class="card-title">文档内容</h3>
+                    </div>
+                    <div class="preview-body" id="previewBody">
+                        <div class="empty-hint">
+                            <span class="empty-icon-sm">📄</span>
+                            <p>选择左侧文档查看详情</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 存储结果 -->
+            <div class="result-toast hidden" id="storeResult">
+                <span class="result-badge">✅</span>
+                <span class="result-msg" id="resultMsg"></span>
+                <div class="result-tags" id="resultTags"></div>
+            </div>
+        </section>
+
+        <!-- ── 智能问答面板 ── -->
+        <section class="panel" id="panel-chat">
+            <div class="chat-layout">
+                <div class="chat-window glass-card">
+                    <div class="chat-scroll" id="chatMessages">
+                        <div class="chat-welcome">
+                            <div class="welcome-avatar">🤖</div>
+                            <div class="welcome-bubble glass-bubble">
+                                <p>你好，我是<strong>小析</strong>，你的智能学习助手。我可以帮你复习知识、生成笔记导图。请问有什么可以帮你的吗？</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-bar">
+                        <textarea id="chatInput" placeholder="发送消息..." rows="1"
+                            onkeydown="handleChatKey(event)"></textarea>
+                        <button class="btn-send" id="chatSendBtn" onclick="sendChat()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 2L11 13" />
+                                <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="chat-disclaimer">内容由 AI 生成，无法确保真实准确，仅供参考。</p>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- 操作指南弹窗 -->
+    <div class="modal-overlay hidden" id="guideModal">
+        <div class="modal-box glass-card guide-box">
+            <div class="modal-head">
+                <h3>📖 使用指南</h3>
+                <button class="modal-x" onclick="closeGuide()">✕</button>
+            </div>
+            <div class="modal-content">
+                <div class="guide-steps">
+                    <div class="guide-step active" data-step="0">
+                        <div class="gs-icon">📥</div>
+                        <h4>第一步：存储学习内容</h4>
+                        <p>在<strong>文档管理</strong>面板，你可以上传 PDF 文件、粘贴 URL 或直接输入文本。系统会自动格式化为结构化笔记、识别学科标签并存入知识库。右侧可预览笔记的 Markdown 排版。</p>
+                    </div>
+                    <div class="guide-step" data-step="1">
+                        <div class="gs-icon">💬</div>
+                        <h4>第二步：与 AI 对话</h4>
+                        <p>在<strong>智能问答</strong>面板，直接向 AI 提问。它会自动从你的知识库中检索相关内容并给出精准回答。支持流式实时输出和多轮对话上下文。</p>
+                    </div>
+                </div>
+                <div class="guide-footer">
+                    <button class="btn-action btn-ghost" id="guidePrev" onclick="guideNav(-1)" disabled>← 上一步</button>
+                    <div class="guide-dots" id="guideDots"></div>
+                    <button class="btn-action" id="guideNext" onclick="guideNav(1)">下一步 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载 -->
+    <div class="loading-mask hidden" id="loadingOverlay">
+        <div class="loader"></div>
+        <p id="loadingText">处理中...</p>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-wrap" id="toastContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
