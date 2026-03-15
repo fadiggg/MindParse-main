@@ -103,7 +103,7 @@ echo -e "${GREEN}═════════════════════
 echo -e "${GREEN}  ✅ 初始化完成！${NC}"
 echo -e "${GREEN}════════════════════════════════════════════${NC}"
 echo ""
-echo -e "  启动开发服务器:  ${CYAN}uv run uvicorn main:app --reload${NC}"
+echo -e "  启动开发服务器:  ${CYAN}uv run uvicorn app.main:app --reload${NC}"
 echo -e "  API 文档:        ${CYAN}http://127.0.0.1:8000/docs${NC}"
 echo ""
 
@@ -113,7 +113,7 @@ START_NOW="${START_NOW:-Y}"
 if [[ "$START_NOW" =~ ^[Yy]$ ]]; then
     info "启动 FastAPI 服务..."
     echo ""
-    uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 else
-    info "跳过启动。稍后可运行: uv run uvicorn main:app --reload"
+    info "跳过启动。稍后可运行: uv run uvicorn app.main:app --reload"
 fi

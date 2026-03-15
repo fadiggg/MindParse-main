@@ -123,6 +123,30 @@ curl -N -X POST "http://127.0.0.1:8000/api/chat/stream" \
 - GET /health/config
 - GET /health/embeddings
 
+### 启动自检脚本
+
+用于启动后快速确认是否是正确进程、正确配置、且 embeddings 可用。
+
+执行方式：
+
+```bash
+chmod +x scripts/startup_self_check.sh
+./scripts/startup_self_check.sh
+```
+
+如果服务不是默认地址，可传入 base URL：
+
+```bash
+./scripts/startup_self_check.sh http://127.0.0.1:8000
+```
+
+自检会覆盖以下项目：
+
+1. /health 可访问性
+2. openapi.json 是否包含 /health/config 和 /health/embeddings
+3. /health/config 是否读取到 siliconflow_api_key
+4. /health/embeddings 是否返回成功
+
 ## GitHub Actions
 
 已内置两条工作流：
